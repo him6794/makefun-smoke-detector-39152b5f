@@ -6,10 +6,14 @@ import os
 
 _OUT_NAME = "entry.txt"
 
-LINE = (
+# Split the single line into setup + punchline for readability;
+# concatenation reproduces the original line byte-for-byte.
+_SETUP = (
     "One star. The main course was carbon, the sides were ash, and the chef "
-    "asked me if I minded. Darling, I am the smoke detector — I minded."
+    "asked me if I minded. "
 )
+_PUNCHLINE = "Darling, I am the smoke detector — I minded."
+LINE = _SETUP + _PUNCHLINE
 
 
 def main() -> None:
