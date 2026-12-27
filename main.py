@@ -25,8 +25,27 @@ def resolve_output_file() -> str:
     return os.path.join(directory, "entry.txt")
 
 
+def _line_problem(text: str, limit: int) -> str | None:
+    """Describe why text fails the gate, or None when it passes cleanly."""
+    if "\n" in text:
+        return "contains a line break"
+    if not text.strip():
+        return "is only whitespace"
+    if len(text) > limit:
+        return f"is {len(text)} characters, over the {limit} limit"
+    return None
+
+
+def _validate_entry_line() -> None:
+    """Fail fast if the joined review would break the 180-char one-line gate."""
+    problem = _line_problem(ENTRY_LINE, 180)
+    if problem is not None:
+        raise ValueError(f"review must be one non-blank line of at most 180 characters: {problem}")
+
+
 def emit_entry() -> None:
     """Write the entry line followed by one trailing newline."""
+    _validate_entry_line()
     target = resolve_output_file()
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY_LINE + "\n")
