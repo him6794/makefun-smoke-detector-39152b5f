@@ -36,9 +36,22 @@ def _line_problem(text: str, limit: int) -> str | None:
     return None
 
 
+# Diagnostics for local debugging only; the emitted file is unaffected.
+def _gate_report(text: str, limit: int) -> dict[str, object]:
+    """Summarise how text stands against the one-line gate, for humans."""
+    return {
+        "characters": len(text),
+        "limit": limit,
+        "single_line": "\n" not in text,
+        "non_blank": bool(text.strip()),
+        "within_limit": len(text) <= limit,
+        "problem": _line_problem(text, limit),
+    }
+
+
 def _validate_entry_line() -> None:
     """Fail fast if the joined review would break the 180-char one-line gate."""
-    problem = _line_problem(ENTRY_LINE, 180)
+    problem = _gate_report(ENTRY_LINE, 180)["problem"]
     if problem is not None:
         raise ValueError(f"review must be one non-blank line of at most 180 characters: {problem}")
 
