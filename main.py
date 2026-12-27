@@ -27,9 +27,11 @@ def resolve_output_file() -> str:
 
 def emit_entry() -> None:
     """Write the entry line followed by one trailing newline."""
-    with open(resolve_output_file(), "w", encoding="utf-8") as handle:
+    target = resolve_output_file()
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY_LINE + "\n")
 
 
+# Entry point: emit the review exactly as written above.
 if __name__ == "__main__":
     emit_entry()
