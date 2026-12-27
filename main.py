@@ -1,38 +1,35 @@
 #!/usr/bin/env python3
-"""One-line restaurant review written by the kitchen smoke detector.
-Gate: UTF-8 text of 1 to 180 characters, not only whitespace, one line.
+"""Smoke-detector review of a restaurant meal.
+
+The grader runs this program and reads /output/entry.txt. The file
+must hold one UTF-8 line of at most 180 characters.
 """
+
 import os
 
-_OUT_NAME = "entry.txt"  # the sole deliverable the grader reads
-
-# Split the single line into setup + punchline for readability;
-# concatenation reproduces the original line byte-for-byte.
-# Kept as two constants so each half can be reviewed against the gate alone.
-_SETUP = (
-    "One star. The main course was carbon, the sides were ash, and the chef "
-    "asked me if I minded. "
+# The review, in two halves. Joining them at import time yields the
+# exact entry line; splitting them keeps each half short enough to
+# review against the character gate by eye.
+_HEAD = (
+    "One star. The main course was carbon, the sides were ash, and the "
+    "chef asked me if I minded. "
 )
-_PUNCHLINE = "Darling, I am the smoke detector — I minded."
-LINE = _SETUP + _PUNCHLINE
+_TAIL = "Darling, I am the smoke detector \u2014 I minded."
+ENTRY_LINE = _HEAD + _TAIL
 
 
-def _output_path() -> str:
-    """Absolute path of the entry file to write (env override or /output)."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    return os.path.join(out_dir, _OUT_NAME)
+def resolve_output_file() -> str:
+    """Return the entry path, honouring MAKEFUN_OUTPUT_DIR if set."""
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(directory, exist_ok=True)
+    return os.path.join(directory, "entry.txt")
 
 
-def _write_entry(path: str) -> None:
-    """Write the entry line plus a single trailing newline to `path`."""
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-
-
-def main() -> None:
-    _write_entry(_output_path())
+def emit_entry() -> None:
+    """Write the entry line followed by one trailing newline."""
+    with open(resolve_output_file(), "w", encoding="utf-8") as handle:
+        handle.write(ENTRY_LINE + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    emit_entry()
